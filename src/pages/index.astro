@@ -1,0 +1,37 @@
+---
+// Structura după trupa-atelier.ro (aleasă de Mario, 5 dec 2026), plus ce a cerut formația: echipa cu descrieri,
+// video + rețele, calendarul de disponibilitate și WhatsApp.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Servicii from '../components/Servicii.astro';
+import Despre from '../components/Despre.astro';
+import Echipa from '../components/Echipa.astro';
+import Recenzii from '../components/Recenzii.astro';
+import Video from '../components/Video.astro';
+import Disponibilitate from '../components/Disponibilitate.astro';
+import Contact from '../components/Contact.astro';
+import Intrebari from '../components/Intrebari.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotant from '../components/WhatsAppFlotant.astro';
+---
+
+<Layout
+  title="Condor Music Events · formație de nuntă, muzică live"
+  description="Condor Music Events: formație live pentru nunți, botezuri și petreceri private, cu DJ, sonorizare și lumini. Verificați dacă data voastră e liberă și scrieți-ne pe WhatsApp."
+>
+  <Header />
+  <main>
+    <Hero />
+    <Servicii />
+    <Despre />
+    <Echipa />
+    <Recenzii />
+    <Video />
+    <Disponibilitate />
+    <Contact />
+    <Intrebari />
+  </main>
+  <Footer />
+  <WhatsAppFlotant />
+</Layout>

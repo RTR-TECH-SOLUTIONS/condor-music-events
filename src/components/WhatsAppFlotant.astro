@@ -1,0 +1,55 @@
+---
+// Butonul de WhatsApp din colț (îl au toate formațiile din top, verde ca la Atelier). Apare după primul ecran.
+import Icon from './Icon.astro';
+import { waLink, waIntro } from '../data/site';
+---
+
+<a class="wa-flotant" href={waLink(waIntro)} target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp" data-wa-flotant>
+  <Icon name="whatsapp" size={28} />
+</a>
+
+<style>
+  .wa-flotant {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    box-shadow:
+      0 2px 6px rgb(0 0 0 / 0.2),
+      0 14px 28px -10px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition:
+      opacity 220ms var(--ease),
+      transform 220ms var(--ease),
+      background-color 160ms var(--ease);
+  }
+
+  .wa-flotant.vizibil {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .wa-flotant:hover {
+    background: #1ebe5b;
+  }
+</style>
+
+<script>
+  const b = document.querySelector<HTMLElement>('[data-wa-flotant]')!;
+  const hero = document.getElementById('acasa');
+  if (hero) {
+    new IntersectionObserver(([i]) => b.classList.toggle('vizibil', !i.isIntersecting), { threshold: 0.15 }).observe(hero);
+  } else {
+    b.classList.add('vizibil');
+  }
+</script>

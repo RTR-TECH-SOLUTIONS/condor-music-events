@@ -1,0 +1,207 @@
+---
+// Cererea de ofertă, ca blocul „Cauți o formație de nuntă?” de la Trupa Atelier: întrebarea mare, un rând, butonul roșu.
+// Aici butonul e formularul: câmpurile se pun într-un mesaj de WhatsApp către formație (nu se trimite nimic pe server).
+import Icon from './Icon.astro';
+import { site, waLink, waIntro } from '../data/site';
+---
+
+<section id="contact" class="sectiune contact" aria-labelledby="contact-titlu">
+  <div class="cadru">
+    <div class="cap apare">
+      <h2 id="contact-titlu">Căutați o formație pentru nuntă?</h2>
+      <p>
+        Spuneți-ne data, localitatea și ce fel de eveniment aveți. Se deschide WhatsApp cu mesajul gata scris, iar noi
+        vă răspundem de obicei în aceeași zi.
+      </p>
+    </div>
+
+    <form class="panou formular apare" data-formular novalidate>
+      <div class="camp">
+        <label for="f-tip">Tipul evenimentului</label>
+        <select id="f-tip" name="tip" required>
+          <option value="">Alegeți</option>
+          <option>Nuntă</option>
+          <option>Botez</option>
+          <option>Petrecere privată</option>
+          <option>Alt eveniment</option>
+        </select>
+      </div>
+      <div class="camp">
+        <label for="f-data">Data</label>
+        <input id="f-data" name="data" type="date" required />
+      </div>
+      <div class="camp camp-lat">
+        <label for="f-loc">Localitatea și sala</label>
+        <input id="f-loc" name="loc" type="text" autocomplete="address-level2" placeholder="ex. numele salonului și localitatea" required />
+      </div>
+      <div class="camp">
+        <label for="f-nume">Numele vostru</label>
+        <input id="f-nume" name="nume" type="text" autocomplete="name" required />
+      </div>
+      <div class="camp">
+        <label for="f-invitati">Număr de invitați <span class="opt">(opțional)</span></label>
+        <input id="f-invitati" name="invitati" type="number" inputmode="numeric" min="10" max="2000" />
+      </div>
+      <div class="camp camp-lat">
+        <label for="f-mesaj">Ceva ce trebuie să știm <span class="opt">(opțional)</span></label>
+        <textarea id="f-mesaj" name="mesaj" rows="3" placeholder="ex. vrem mai multă muzică populară, avem și moment de dans al mirilor"></textarea>
+      </div>
+      <p class="eroare camp-lat" data-eroare role="alert" hidden>Completați tipul evenimentului, data, localitatea și numele.</p>
+      <button class="btn btn-rosu camp-lat trimite" type="submit">
+        <Icon name="whatsapp" size={20} />
+        Cere o ofertă pe WhatsApp
+      </button>
+    </form>
+
+    <div class="direct apare">
+      <a class="btn btn-contur" href={site.phoneHref}><Icon name="phone" size={17} /> Sunați: {site.phoneLocal}</a>
+      <a class="btn btn-contur" href={waLink(waIntro)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp direct</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cap {
+    max-width: 40rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .cap h2 {
+    font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.25rem);
+    font-weight: 400;
+  }
+
+  .cap p {
+    margin-top: 0.9rem;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.6;
+  }
+
+  .formular {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem 1.25rem;
+    max-width: 46rem;
+    margin: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem) auto 0;
+    padding: clamp(1.1rem, 0.7rem + 1.6vw, 1.9rem);
+  }
+
+  @media (min-width: 640px) {
+    .formular {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .camp-lat {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .camp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .camp label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-alb);
+  }
+
+  .opt {
+    font-weight: 400;
+    color: var(--color-gri);
+  }
+
+  .camp input,
+  .camp select,
+  .camp textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--color-linie);
+    border-radius: 10px;
+    background: var(--color-negru);
+    font: inherit;
+    color: var(--color-alb);
+  }
+
+  .camp ::placeholder {
+    color: #6e6e6e;
+  }
+
+  .camp textarea {
+    resize: vertical;
+  }
+
+  .camp input:focus,
+  .camp select:focus,
+  .camp textarea:focus {
+    outline: 2px solid var(--color-alb);
+    outline-offset: 1px;
+    border-color: var(--color-alb);
+  }
+
+  .camp .invalid {
+    border-color: var(--color-rosu-lit);
+  }
+
+  .eroare {
+    color: var(--color-rosu-lit);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .trimite {
+    min-height: 50px;
+  }
+
+  .direct {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+</style>
+
+<script>
+  import { site } from '../data/site';
+  import { dataLunga } from '../scripts/calendar';
+
+  const f = document.querySelector<HTMLFormElement>('[data-formular]')!;
+  const eroare = f.querySelector<HTMLElement>('[data-eroare]')!;
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const date = new FormData(f);
+    const v = (k: string) => String(date.get(k) ?? '').trim();
+    const obligatorii = ['tip', 'data', 'loc', 'nume'];
+    let ok = true;
+    for (const k of obligatorii) {
+      const el = f.elements.namedItem(k) as HTMLInputElement;
+      const lipsa = !v(k);
+      el.classList.toggle('invalid', lipsa);
+      el.setAttribute('aria-invalid', String(lipsa));
+      if (lipsa) ok = false;
+    }
+    eroare.hidden = ok;
+    if (!ok) return;
+
+    const randuri = [
+      'Bună ziua! Vă scriu de pe site-ul Condor Music Events.',
+      `Eveniment: ${v('tip')}`,
+      `Data: ${dataLunga(v('data'))}`,
+      `Locul: ${v('loc')}`,
+      v('invitati') && `Invitați: aproximativ ${v('invitati')}`,
+      v('mesaj') && `Detalii: ${v('mesaj')}`,
+      `Nume: ${v('nume')}`,
+      'Sunteți liberi la data asta și cât ar costa?',
+    ].filter(Boolean);
+    // TODO(real): opțional, o copie pe e-mail prin Resend
+    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(randuri.join('\n'))}`, '_blank', 'noopener');
+  });
+</script>

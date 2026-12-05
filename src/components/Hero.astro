@@ -1,0 +1,123 @@
+---
+// Începutul paginii, ca la Trupa Atelier: poza pe tot ecranul și titlul sus în stânga. Nimic nu stă peste oameni
+// (Mario, 5 dec 2026: panoul urcat peste poză nu i-a plăcut), serviciile încep sub poză.
+// Formația a cerut aici sigla + numele + poza cu toți + de câți ani cântă: sigla e în antet, numele și anii în titlu.
+// Poza e cea de pe WhatsApp (1179 px). Pe desktop draperia de sus ține loc de fundal pentru titlu (umbrită),
+// pe telefon titlul stă pe negru și poza vine dedesubt, întreagă, cu toți șapte.
+// TODO(real): un clip scurt de pe scenă în locul pozei (ca la Atelier), dacă formația are.
+import { Picture } from 'astro:assets';
+import echipa from '../assets/echipa.jpg';
+import { site, yearsActive } from '../data/site';
+---
+
+<section id="acasa" class="hero" aria-labelledby="hero-titlu">
+  <div class="hero-poza">
+    <Picture
+      src={echipa}
+      formats={['avif', 'webp']}
+      widths={[640, 900, 1179]}
+      sizes="100vw"
+      alt="Cei șapte membri ai formației Condor Music Events, la o nuntă: cinci bărbați la costum și două soliste în rochii verzi, în fața unui decor cu flori"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="cadru hero-text">
+    <h1 id="hero-titlu">
+      Formație live pentru nunți, botezuri și petreceri private, de {yearsActive} ani
+    </h1>
+    <p>
+      {site.name}: trei voci, orgă, vioară, saxofon și DJ. Toate genurile muzicale, cu sonorizare și lumini proprii.
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-negru);
+    padding-top: calc(var(--topbar-h) + var(--header-h) + 1.75rem);
+  }
+
+  .hero-text h1 {
+    font-size: clamp(1.95rem, 1.45rem + 2vw, 3rem);
+    line-height: 1.1;
+    max-width: 18em;
+  }
+
+  .hero-text p {
+    margin-top: 1rem;
+    max-width: 34rem;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    color: var(--color-text);
+  }
+
+  .hero-poza :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* telefon și tabletă: titlul pe negru, poza dedesubt cu toți șapte, topită în negru sus și jos */
+  .hero-poza {
+    order: 2;
+    margin-top: 1.5rem;
+    aspect-ratio: 1179 / 900;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
+  }
+
+  .hero-poza :global(img) {
+    object-position: 50% 72%;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      min-height: clamp(640px, 100svh, 1000px);
+      padding-top: calc(var(--topbar-h) + var(--header-h) + 2rem);
+    }
+
+    .hero-poza {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      margin: 0;
+      aspect-ratio: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .hero-poza :global(img) {
+      object-position: 50% 12%;
+    }
+
+    /* umbrire: sus pentru antet și titlu (draperia e deschisă la culoare), jos o trecere scurtă spre negru */
+    .hero-poza::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgb(0 0 0 / 0.86) 0,
+          rgb(0 0 0 / 0.76) 28%,
+          rgb(0 0 0 / 0.3) 40%,
+          rgb(0 0 0 / 0) 48%
+        ),
+        linear-gradient(to top, #000 0, rgb(0 0 0 / 0.55) 9%, rgb(0 0 0 / 0) 24%),
+        rgb(0 0 0 / 0.08);
+    }
+
+    .hero-text h1,
+    .hero-text p {
+      text-shadow:
+        0 1px 2px rgb(0 0 0 / 0.5),
+        0 0 22px rgb(0 0 0 / 0.55);
+    }
+  }
+</style>

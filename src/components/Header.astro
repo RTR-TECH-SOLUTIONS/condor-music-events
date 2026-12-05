@@ -1,0 +1,324 @@
+---
+// Antetul ca la Trupa Atelier: bandă subțire care derulează (telefon, ce cântă, ce evenimente), apoi meniul peste poză,
+// cu telefonul pe buton alb în dreapta. La derulare banda urcă și rămâne doar meniul, pe negru.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { nav, site, waLink, waIntro } from '../data/site';
+
+const banda = [
+  { text: `Tel. ${site.phoneLocal} sau scrieți-ne pe WhatsApp`, link: true },
+  { text: 'Condor Music Events · formație de nuntă cu muzică live' },
+  { text: 'Nunți, botezuri și petreceri private' },
+  { text: 'Formație live, toate genurile muzicale' },
+  { text: 'DJ, MC, sonorizare și schelă de lumini' },
+  { text: `Programări pentru ${new Date().getFullYear() + 1}` },
+];
+---
+
+<div class="sus" data-sus>
+  <div class="banda" aria-label="Pe scurt">
+    {
+      [0, 1].map((copie) => (
+        <ul class="banda-rand" aria-hidden={copie === 1 ? 'true' : undefined}>
+          {banda.map((b) => (
+            <li>
+              {b.link ? (
+                <>
+                  Tel.{' '}
+                  <a href={site.phoneHref} tabindex={copie === 1 ? -1 : undefined}>
+                    {site.phoneLocal}
+                  </a>{' '}
+                  sau scrieți-ne pe{' '}
+                  <a href={waLink(waIntro)} target="_blank" rel="noopener" tabindex={copie === 1 ? -1 : undefined}>
+                    WhatsApp
+                  </a>
+                </>
+              ) : (
+                b.text
+              )}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+
+  <header class="antet" data-antet>
+    <div class="cadru antet-rand">
+      <a href="#acasa" class="antet-logo" aria-label="Condor Music Events, începutul paginii">
+        <Logo />
+      </a>
+
+      <nav class="meniu" aria-label="Meniu principal">
+        {
+          nav.map((n) => (
+            <a class="meniu-link" href={n.href}>
+              {n.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="antet-dreapta">
+        <a class="btn btn-alb btn-mic antet-tel" href={site.phoneHref}>
+          <Icon name="phone" size={16} />
+          {site.phoneLocal}
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="meniu-mobil" data-burger>
+          <span class="sr-only">Deschide meniul</span>
+          <Icon name="menu" size={26} class="ic-menu" />
+          <Icon name="close" size={26} class="ic-close" />
+        </button>
+      </div>
+    </div>
+
+    <div id="meniu-mobil" class="meniu-mobil" hidden data-meniu>
+      <nav class="cadru meniu-mobil-lista" aria-label="Meniu mobil">
+        {
+          nav.map((n) => (
+            <a class="meniu-mobil-link" href={n.href}>
+              {n.label}
+            </a>
+          ))
+        }
+        <a class="btn btn-rosu mt-5" href={waLink(waIntro)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={19} />
+          Scrieți-ne pe WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<style>
+  .sus {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    transition: transform 260ms var(--ease);
+  }
+
+  .sus.derulat {
+    transform: translateY(calc(-1 * var(--topbar-h)));
+  }
+
+  /* banda de sus: 26 px, #292929, text 12 px, derulează încet */
+  .banda {
+    height: var(--topbar-h);
+    overflow: hidden;
+    display: flex;
+    background: var(--color-chenar);
+    color: var(--color-alb);
+    font-size: 0.75rem;
+    line-height: var(--topbar-h);
+    white-space: nowrap;
+  }
+
+  .banda-rand {
+    display: flex;
+    flex: none;
+    animation: banda 46s linear infinite;
+  }
+
+  .banda:hover .banda-rand,
+  .banda:focus-within .banda-rand {
+    animation-play-state: paused;
+  }
+
+  .banda-rand li {
+    padding-inline: 1.1rem;
+    border-right: 1px solid rgb(255 255 255 / 0.22);
+  }
+
+  .banda-rand a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @keyframes banda {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .banda-rand {
+      animation: none;
+    }
+  }
+
+  .antet {
+    background: rgb(0 0 0 / 0.28);
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: background-color 220ms var(--ease);
+  }
+
+  .sus.derulat .antet {
+    background: rgb(0 0 0 / 0.94);
+  }
+
+  .sus.deschis .antet {
+    background: #000;
+  }
+
+  .antet-rand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--header-h);
+  }
+
+  .antet-logo {
+    color: var(--color-alb);
+    flex: none;
+  }
+
+  .meniu {
+    display: none;
+    align-items: center;
+    gap: 0.15rem;
+    margin-left: auto;
+  }
+
+  .meniu-link {
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-weight: 500;
+    color: var(--color-alb);
+    transition: border-color 160ms var(--ease);
+  }
+
+  /* secțiunea curentă: chenar alb subțire, ca „Trupa” activ la Atelier */
+  .meniu-link:hover,
+  .meniu-link.activ {
+    border-color: rgb(250 250 250 / 0.75);
+  }
+
+  .antet-dreapta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .burger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--color-alb);
+  }
+
+  .burger :global(.ic-close),
+  .burger[aria-expanded='true'] :global(.ic-menu) {
+    display: none;
+  }
+
+  .burger[aria-expanded='true'] :global(.ic-close) {
+    display: block;
+  }
+
+  @media (min-width: 1080px) {
+    .meniu {
+      display: flex;
+    }
+
+    .burger,
+    .meniu-mobil {
+      display: none;
+    }
+
+    .antet-dreapta {
+      margin-left: 1rem;
+    }
+  }
+
+  .antet-tel {
+    white-space: nowrap;
+  }
+
+  /* pe telefon sigla se micșorează ca să încapă numărul pe un rând, ca la Atelier */
+  @media (max-width: 520px) {
+    .antet-rand {
+      gap: 0.75rem;
+    }
+
+    .antet-logo :global(.logo) {
+      height: 52px;
+    }
+
+    .antet-tel {
+      padding-inline: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .antet-tel :global(svg) {
+      display: none;
+    }
+
+    .antet-dreapta {
+      gap: 0.25rem;
+    }
+  }
+
+  .meniu-mobil {
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    max-height: calc(100svh - var(--header-h));
+    overflow: auto;
+  }
+
+  .meniu-mobil-lista {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0.5rem 1.5rem;
+  }
+
+  .meniu-mobil-link {
+    padding: 0.95rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-alb);
+    border-bottom: 1px solid var(--color-chenar);
+  }
+</style>
+
+<script>
+  const sus = document.querySelector<HTMLElement>('[data-sus]')!;
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const meniu = document.querySelector<HTMLElement>('[data-meniu]')!;
+
+  const comuta = (deschide: boolean) => {
+    burger.setAttribute('aria-expanded', String(deschide));
+    meniu.hidden = !deschide;
+    sus.classList.toggle('deschis', deschide);
+  };
+
+  burger.addEventListener('click', () => comuta(burger.getAttribute('aria-expanded') !== 'true'));
+  meniu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => comuta(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && comuta(false));
+
+  const laDerulare = () => sus.classList.toggle('derulat', window.scrollY > 30);
+  window.addEventListener('scroll', laDerulare, { passive: true });
+  laDerulare();
+
+  // linkul secțiunii curente primește chenarul
+  const linkuri = [...document.querySelectorAll<HTMLAnchorElement>('.meniu-link')];
+  const sectiuni = ['#acasa', ...linkuri.map((a) => a.getAttribute('href')!)]
+    .map((h) => document.querySelector<HTMLElement>(h))
+    .filter((s): s is HTMLElement => !!s);
+  const obs = new IntersectionObserver(
+    (intrari) => {
+      for (const i of intrari) {
+        if (!i.isIntersecting) continue;
+        linkuri.forEach((a) => a.classList.toggle('activ', a.getAttribute('href') === `#${i.target.id}`));
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sectiuni.forEach((s) => obs.observe(s));
+</script>

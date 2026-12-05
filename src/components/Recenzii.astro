@@ -1,0 +1,228 @@
+---
+// „Ce spun alții despre noi”, ca la Trupa Atelier: card central pe #171717, vecinii estompați în lateral,
+// ghilimele mari, stele, o linie roșie fină, numele mirilor; dedesubt doar puncte (cel activ e o liniuță roșie).
+// Derulare nativă cu scroll-snap (merge și cu degetul, și fără JS). TODO(real): recenziile sunt de exemplu (vezi site.ts).
+import Icon from './Icon.astro';
+import { recenzii } from '../data/site';
+---
+
+<section id="recenzii" class="sectiune recenzii" aria-labelledby="recenzii-titlu">
+  <div class="cadru">
+    <h2 id="recenzii-titlu" class="titlu-linie apare">Ce spun alții despre noi</h2>
+  </div>
+
+  <div class="pista apare" data-pista tabindex="0" aria-label="Recenzii, derulați în lateral">
+    {
+      recenzii.map((r, i) => (
+        <figure class="rec" data-rec aria-label={`Recenzia ${i + 1} din ${recenzii.length}`}>
+          <div class="rec-sus" aria-hidden="true">
+            <span class="ghilimea">“</span>
+            <span class="linie" />
+          </div>
+          <div class="stele" role="img" aria-label="5 stele din 5">
+            {[1, 2, 3, 4, 5].map(() => (
+              <Icon name="star" size={26} />
+            ))}
+          </div>
+          <blockquote>
+            <p>„{r.text}”</p>
+          </blockquote>
+          <figcaption>
+            {r.autor} despre {r.eveniment === 'botez' ? 'botezul' : 'nunta'} lor
+          </figcaption>
+          <div class="rec-jos" aria-hidden="true">
+            <span class="linie" />
+            <span class="ghilimea">”</span>
+          </div>
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="puncte" data-puncte>
+    {
+      recenzii.map((r, i) => (
+        <button type="button" aria-label={`Arată recenzia ${i + 1}: ${r.autor}`} data-punct={i} />
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .recenzii {
+    overflow: hidden;
+  }
+
+  .pista {
+    --lat: min(37rem, 84vw);
+    position: relative;
+    display: flex;
+    gap: clamp(0.75rem, 0.4rem + 1.5vw, 1.5rem);
+    margin-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    padding-inline: calc((100% - var(--lat)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+
+  .pista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pista:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .rec {
+    flex: 0 0 var(--lat);
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+    background: var(--color-panou);
+    border-radius: var(--radius-card);
+    transition: opacity 300ms var(--ease);
+  }
+
+  .js .rec:not(.activ) {
+    opacity: 0.4;
+  }
+
+  .rec-sus,
+  .rec-jos {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ghilimea {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 0.6;
+    height: 1.6rem;
+    color: #4a4a4a;
+  }
+
+  .rec-jos .ghilimea {
+    line-height: 0.95;
+  }
+
+  .linie {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgb(217 45 32 / 0.9), rgb(217 45 32 / 0.15));
+  }
+
+  .rec-jos {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+
+  .rec-jos .linie {
+    background: linear-gradient(to left, rgb(217 45 32 / 0.15), rgb(217 45 32 / 0.9));
+  }
+
+  .stele {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 1rem;
+    color: var(--color-stea);
+  }
+
+  blockquote {
+    margin-top: 1.25rem;
+  }
+
+  blockquote p {
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--color-alb);
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-gri);
+  }
+
+  .puncte {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+
+  .puncte button {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--color-alb);
+    transition:
+      width 220ms var(--ease),
+      background-color 220ms var(--ease);
+  }
+
+  /* zonă de atingere mai mare decât punctul */
+  .puncte button {
+    position: relative;
+  }
+
+  .puncte button::after {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+
+  .puncte button[aria-current='true'] {
+    width: 26px;
+    background: var(--color-rosu);
+  }
+</style>
+
+<script>
+  const pista = document.querySelector<HTMLElement>('[data-pista]')!;
+  const carduri = [...pista.querySelectorAll<HTMLElement>('[data-rec]')];
+  const puncte = [...document.querySelectorAll<HTMLButtonElement>('[data-punct]')];
+
+  const mergiLa = (i: number, lin = true) => {
+    const c = carduri[i];
+    pista.scrollTo({ left: c.offsetLeft - (pista.clientWidth - c.offsetWidth) / 2, behavior: lin ? 'smooth' : 'auto' });
+  };
+
+  const marcheaza = () => {
+    const mijloc = pista.scrollLeft + pista.clientWidth / 2;
+    let cel = 0;
+    let dist = Infinity;
+    carduri.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mijloc);
+      if (d < dist) {
+        dist = d;
+        cel = i;
+      }
+    });
+    carduri.forEach((c, i) => c.classList.toggle('activ', i === cel));
+    puncte.forEach((p, i) => p.setAttribute('aria-current', String(i === cel)));
+  };
+
+  let cadru = 0;
+  pista.addEventListener(
+    'scroll',
+    () => {
+      cancelAnimationFrame(cadru);
+      cadru = requestAnimationFrame(marcheaza);
+    },
+    { passive: true },
+  );
+  puncte.forEach((p, i) => p.addEventListener('click', () => mergiLa(i)));
+  carduri.forEach((c, i) => c.addEventListener('click', () => !c.classList.contains('activ') && mergiLa(i)));
+  window.addEventListener('resize', marcheaza);
+
+  // pornește cu a doua recenzie în mijloc, ca să se vadă vecinii din ambele părți
+  mergiLa(1, false);
+  marcheaza();
+</script>

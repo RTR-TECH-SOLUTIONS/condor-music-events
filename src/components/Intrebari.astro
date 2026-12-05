@@ -1,0 +1,87 @@
+---
+// Întrebări frecvente, ca la Trupa Atelier: coloană îngustă (800 px), întrebări pe rânduri despărțite de linii,
+// prima deschisă. <details> nativ: merge fără JS și cu tastatura. TODO(real): răspunsurile de confirmat (site.ts).
+import Icon from './Icon.astro';
+import { intrebari } from '../data/site';
+---
+
+<section id="intrebari" class="sectiune" aria-labelledby="intrebari-titlu">
+  <div class="cadru">
+    <div class="ingust">
+      <h2 id="intrebari-titlu" class="titlu-linie apare">Întrebări frecvente</h2>
+
+      <div class="lista apare">
+        {
+          intrebari.map((x, i) => (
+            <details open={i === 0}>
+              <summary>
+                <h3>{x.q}</h3>
+                <Icon name="down" size={18} class="sageata" />
+              </summary>
+              <p>{x.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ingust {
+    max-width: 50rem;
+    margin-inline: auto;
+  }
+
+  .lista {
+    margin-top: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  details {
+    border-bottom: 1px solid var(--color-linie);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary h3 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  summary :global(.sageata) {
+    flex: none;
+    color: var(--color-alb);
+    transition: transform 200ms var(--ease);
+  }
+
+  details[open] summary :global(.sageata) {
+    transform: rotate(180deg);
+  }
+
+  summary:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(250 250 250 / 0.4);
+  }
+
+  details p {
+    padding: 0 0.75rem 1.1rem;
+    line-height: 1.65;
+    color: #d4d4d4;
+  }
+</style>

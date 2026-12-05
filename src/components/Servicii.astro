@@ -1,0 +1,131 @@
+---
+// Serviciile, ca panoul de programe de la Trupa Atelier (3 × 2 carduri pe #171717, colțuri de 16 px), dar sub poza de sus,
+// nu peste ea: poza cu formația rămâne întreagă. Titlul e sloganul lor, „Totul pentru evenimentul tău”.
+// Cardurile și rândul de sub ele vin din lista de servicii de pe condormusicevents.ro (site.ts).
+// Pozele sunt ale lor, de pe Facebook; textul stă sub poză, nu peste ea, ca să nu acopere oamenii.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { servicii, serviciiExtra, site } from '../data/site';
+
+const poze = import.meta.glob<{ default: ImageMetadata }>('../assets/servicii/*.jpg', { eager: true });
+const poza = (nume: string) => poze[`../assets/servicii/${nume}.jpg`].default;
+---
+
+<section id="servicii" class="servicii" aria-labelledby="servicii-titlu">
+  <div class="cadru">
+    <h2 id="servicii-titlu" class="titlu-linie apare">{site.slogan}</h2>
+    <p class="intro apare">
+      Formație live, DJ, sunet și lumini, plus tot ce mai trebuie la o nuntă, un botez sau o petrecere privată.
+    </p>
+
+    <ul class="panou grila apare">
+      {
+        servicii.map((s) => (
+          <li class="card">
+            <div class="card-poza">
+              <Image
+                src={poza(s.img)}
+                alt={s.alt}
+                widths={[420, 800]}
+                sizes="(min-width: 1080px) 390px, (min-width: 600px) 46vw, 92vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-text">
+              <h3 class="card-titlu">{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="extra apare">
+      <span>Tot de la noi, la cerere:</span>{' '}
+      {serviciiExtra.join(', ')}.
+    </p>
+  </div>
+</section>
+
+<style>
+  .servicii {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0;
+  }
+
+  .grila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 0.5rem + 0.8vw, 1rem);
+    margin-top: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  @media (min-width: 600px) {
+    .grila {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .grila {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-panou-2);
+    border: 1px solid var(--color-chenar);
+  }
+
+  .card-poza {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .card-poza :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms var(--ease);
+  }
+
+  .card:hover .card-poza :global(img) {
+    transform: scale(1.035);
+  }
+
+  .card-text {
+    padding: 0.85rem 0.95rem 1rem;
+  }
+
+  .card-titlu {
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .card-text p {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-gri);
+  }
+
+  .extra {
+    max-width: 52rem;
+    margin: 1.4rem auto 0;
+    text-align: center;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-gri);
+  }
+
+  .extra span {
+    color: var(--color-alb);
+    font-weight: 600;
+  }
+</style>

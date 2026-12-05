@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.playwright-mcp/
+.DS_Store
+# materialul clientului și research-ul rămân doar local
+_material/
+_research/
+README-DEMO.md

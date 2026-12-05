@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import { u } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <!-- demo de prezentare: nu se indexează. TODO(real): se scoate la lansare. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href={u('/favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <title>{title}</title>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      // intrare discretă a secțiunilor (o singură dată)
+      const io = new IntersectionObserver(
+        (intrari) => {
+          for (const i of intrari) {
+            if (i.isIntersecting) {
+              i.target.classList.add('vizibil');
+              io.unobserve(i.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      document.querySelectorAll('.apare').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

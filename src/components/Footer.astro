@@ -1,0 +1,171 @@
+---
+// Subsolul ca la Trupa Atelier: #171717, sigla, „Sunați acum pentru programări”, două butoane roșii, un paragraf
+// despre formație; în dreapta „Ne găsiți și pe…” și „Acces rapid” pe două coloane. Banda de jos pe negru.
+// Fără creditul MR Websites și fără paginile legale: vin la proiectul real.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { nav, site, u, waLink, waIntro, yearsActive } from '../data/site';
+
+const an = new Date().getFullYear();
+const acces = [...nav, { href: '#despre', label: 'La ce evenimente cântăm' }, { href: '#intrebari', label: 'Întrebări frecvente' }];
+---
+
+<footer class="subsol">
+  <div class="cadru grila">
+    <div class="stanga">
+      <a href="#acasa" class="logo-link" aria-label="Condor Music Events, începutul paginii"><Logo size="lg" /></a>
+      <p class="apel">Sunați acum pentru programări la nunți, botezuri și petreceri în {an + 1}.</p>
+      <div class="butoane">
+        <a class="btn btn-rosu btn-mic" href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneLocal}</a>
+        <a class="btn btn-rosu btn-mic" href={waLink(waIntro)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> Scrieți-ne pe WhatsApp</a>
+      </div>
+      <p class="despre">
+        <strong>{site.name}</strong> este o formație live pentru nunți, botezuri și petreceri private: trei voci, orgă,
+        vioară, saxofon și DJ. Cântăm de {yearsActive} ani, toate genurile muzicale, cu sonorizare și lumini proprii.
+      </p>
+    </div>
+
+    <div class="dreapta">
+      <p class="eticheta">Ne găsiți și pe…</p>
+      <div class="retele">
+        <a href={site.socials.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" size={15} /></a>
+        <a href={site.socials.tiktok} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tiktok" size={14} /></a>
+        <a href={site.socials.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" size={15} /></a>
+        <a href={site.socials.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" size={16} /></a>
+      </div>
+
+      <p class="eticheta mt-7">Acces rapid</p>
+      <nav aria-label="Subsol">
+        <ul class="acces">
+          {acces.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="jos">
+    <div class="cadru jos-rand">
+      <p>Copyright © {an} · {site.name} · Toate drepturile rezervate</p>
+      <a class="admin" href={u('/admin/')}><Icon name="lock" size={13} /> Panoul formației (demo)</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .subsol {
+    margin-top: clamp(1rem, 0.5rem + 2vw, 2rem);
+    background: var(--color-panou);
+    color: var(--color-alb);
+    font-size: 0.875rem;
+  }
+
+  .grila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: clamp(2.75rem, 2rem + 3vw, 4rem);
+  }
+
+  @media (min-width: 860px) {
+    .grila {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .logo-link {
+    display: inline-block;
+    color: var(--color-alb);
+  }
+
+  .apel {
+    margin-top: 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .butoane {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .despre {
+    margin-top: 1.5rem;
+    max-width: 36rem;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--color-gri);
+  }
+
+  .despre strong {
+    color: var(--color-alb);
+    font-weight: 600;
+  }
+
+  .eticheta {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+
+  .retele {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .retele a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: var(--color-negru);
+    transition: background-color 160ms var(--ease);
+  }
+
+  .retele a:hover {
+    background: var(--color-rosu);
+  }
+
+  .acces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.5rem;
+  }
+
+  .acces a {
+    color: var(--color-text);
+    transition: color 160ms var(--ease);
+  }
+
+  .acces a:hover {
+    color: var(--color-alb);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .jos {
+    background: var(--color-negru);
+  }
+
+  .jos-rand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    padding-block: 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-gri);
+  }
+
+  .admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .admin:hover {
+    color: var(--color-alb);
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+// Sub panoul cu servicii, ca la Trupa Atelier: o frază mare centrată despre muzica live, apoi „La ce evenimente cântăm”
+// (la ei „Unde cântăm”) cu un paragraf centrat. Genurile sunt cele din clipurile lor de pe TikTok (hore, „Besame mucho”,
+// piese grecești, latino și rusești). TODO(real): zona de deplasare (nu apare nicăieri public).
+import { evenimente, site, yearsActive } from '../data/site';
+---
+
+<section id="despre" class="despre" aria-labelledby="despre-titlu">
+  <div class="cadru">
+    <div class="fraza apare">
+      <h2 id="despre-titlu">Tot ce auziți se cântă live, de oamenii din poză.</h2>
+      <p>
+        Hore și sârbe pentru părinți, muzică ușoară și de petrecere pentru prieteni, plus piese grecești, latino și
+        rusești. Programul serii îl stabilim împreună cu voi, de la intrarea mirilor până la ultima horă.
+      </p>
+    </div>
+
+    <div class="unde apare">
+      <h2 class="titlu-linie">La ce evenimente cântăm</h2>
+      <p class="intro">
+        {site.name} cântă de {yearsActive} ani la{' '}
+        {
+          evenimente.map((e, i) => (
+            <>
+              <strong>{e}</strong>
+              {i < evenimente.length - 2 ? ', ' : i === evenimente.length - 2 ? ' și ' : ''}
+            </>
+          ))
+        }. Indiferent de eveniment, ne ocupăm de fiecare detaliu, ca voi să vă bucurați de el.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .despre {
+    padding-block: clamp(3rem, 2.4rem + 2.4vw, 4.5rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .fraza {
+    max-width: 60rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .fraza h2 {
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+  }
+
+  .fraza p {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.7;
+  }
+
+  .unde {
+    margin-top: clamp(2.75rem, 2rem + 3vw, 4rem);
+  }
+
+  .unde strong {
+    font-weight: 600;
+    color: var(--color-alb);
+  }
+</style>

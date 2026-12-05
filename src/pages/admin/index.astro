@@ -1,0 +1,383 @@
+---
+// Panoul formației (demo): membrii bifează zilele ocupate. Clientul de pe site vede doar Liberă / Ocupată.
+// Demo: PIN fix și date în localStorage (doar în browserul în care se bifează).
+// TODO(real): login real și salvare pe server, sau direct Google Calendar (vezi src/data/disponibilitate.ts).
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/calendar.css';
+import { u } from '../../data/site';
+---
+
+<Layout title="Panoul formației · Condor Music Events" description="Calendarul formației Condor Music Events (demo).">
+  <header class="ad-antet">
+    <div class="cadru flex h-full items-center justify-between gap-4">
+      <a href={u('/')} class="text-alb" aria-label="Înapoi pe site"><Logo /></a>
+      <a href={u('/#disponibilitate')} class="btn btn-contur btn-mic">Vezi pe site</a>
+    </div>
+  </header>
+
+  <main class="ad">
+    <!-- poarta cu PIN -->
+    <section class="cadru poarta" data-poarta>
+      <div class="poarta-card">
+        <Icon name="lock" size={26} />
+        <h1 class="mt-3 text-[1.75rem]">Panoul formației</h1>
+        <p class="mt-2 text-gri">Aici treceți nunțile și evenimentele confirmate. Pe site, clienții văd doar dacă ziua e liberă sau ocupată.</p>
+        <form class="mt-6 flex gap-2" data-pin-form>
+          <label for="pin" class="sr-only">PIN</label>
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="6" data-pin />
+          <button class="btn btn-rosu" type="submit">Intră</button>
+        </form>
+        <p class="mt-3 text-[0.88rem] text-gri">Pentru prezentare, PIN-ul este <strong>2010</strong>.</p>
+        <p class="pin-eroare" data-pin-eroare role="alert" hidden>PIN greșit.</p>
+      </div>
+    </section>
+
+    <!-- calendarul formației -->
+    <section class="cadru ad-panou" data-panou hidden>
+      <div class="panou-cap">
+        <div>
+          <h1 class="text-[clamp(1.75rem,1.4rem+1.2vw,2.4rem)]">Calendarul formației</h1>
+          <p class="mt-1 text-gri">Apăsați pe o zi ca s-o marcați ocupată sau liberă. Se vede pe site imediat.</p>
+        </div>
+        <button type="button" class="btn btn-contur btn-mic" data-reset>Resetează demo-ul</button>
+      </div>
+
+      <div class="panou-grila">
+        <div class="cal panou" data-cal>
+          <div class="cal-cap">
+            <p class="cal-luna" data-luna aria-live="polite"></p>
+            <div class="cal-nav">
+              <button type="button" data-inapoi aria-label="Luna anterioară"><Icon name="left" size={20} /></button>
+              <button type="button" data-inainte aria-label="Luna următoare"><Icon name="right" size={20} /></button>
+            </div>
+          </div>
+          <div data-grila></div>
+          <div class="cal-legenda" aria-hidden="true">
+            <span><i class="leg-liber"></i>Liberă</span>
+            <span><i class="leg-ocupat"></i>Ocupată</span>
+            <span><i class="leg-notita"></i>Are notiță</span>
+          </div>
+        </div>
+
+        <aside class="zi" data-zi>
+          <p class="text-gri" data-zi-gol>Alegeți o zi din calendar.</p>
+          <div data-zi-plin hidden>
+            <p class="zi-data" data-zi-data></p>
+            <p class="zi-stare" data-zi-stare></p>
+            <button type="button" class="btn w-full mt-4" data-comuta></button>
+            <div class="mt-5" data-notita-bloc>
+              <label for="notita" class="block text-[0.92rem] font-medium text-alb">Notiță (doar pentru formație)</label>
+              <textarea id="notita" rows="3" placeholder="ex. Nuntă Ana & Mihai, Restaurant Castel, avans primit" data-notita></textarea>
+              <p class="mt-1 text-[0.82rem] text-gri">Clienții nu văd notița. Se salvează când ieșiți din câmp.</p>
+            </div>
+          </div>
+
+          <div class="urm">
+            <p class="font-medium text-alb">Următoarele zile ocupate</p>
+            <ol class="urm-lista" data-urm></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .ad-antet {
+    height: 72px;
+    background: var(--color-negru);
+    color: var(--color-alb);
+    border-bottom: 1px solid var(--color-chenar);
+  }
+
+  .ad {
+    min-height: calc(100svh - 72px);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .poarta {
+    display: grid;
+    place-items: center;
+    min-height: 60svh;
+  }
+
+  .poarta-card {
+    width: min(100%, 26rem);
+    background: var(--color-panou);
+    border: 1px solid var(--color-chenar);
+    border-radius: var(--radius-panou);
+    padding: 2rem;
+    color: var(--color-alb);
+  }
+
+  .poarta-card input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--color-linie);
+    border-radius: 10px;
+    background: var(--color-negru);
+    color: var(--color-alb);
+    font: inherit;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+  }
+
+  .pin-eroare {
+    margin-top: 0.75rem;
+    color: var(--color-rosu-lit);
+    font-weight: 600;
+  }
+
+  .panou-cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .panou-grila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .panou-grila {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  .zi {
+    background: var(--color-panou);
+    border: 1px solid var(--color-chenar);
+    border-radius: var(--radius-panou);
+    padding: 1.5rem;
+  }
+
+  .zi-data {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-alb);
+  }
+
+  .zi-data::first-letter {
+    text-transform: uppercase;
+  }
+
+  .zi-stare {
+    margin-top: 0.2rem;
+    font-weight: 600;
+  }
+
+  .zi textarea {
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--color-linie);
+    border-radius: 10px;
+    background: var(--color-negru);
+    color: var(--color-alb);
+    font: inherit;
+    resize: vertical;
+  }
+
+  .zi :global(.btn-ocupa) {
+    background: var(--color-alb);
+    color: #000;
+  }
+
+  .zi :global(.btn-elibereaza) {
+    border: 1px solid rgb(250 250 250 / 0.85);
+    color: var(--color-alb);
+  }
+
+  .urm {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-chenar);
+  }
+
+  .urm-lista {
+    margin-top: 0.6rem;
+    max-height: 18rem;
+    overflow: auto;
+  }
+
+  .urm-lista :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-chenar);
+    font-size: 0.92rem;
+  }
+
+  .urm-lista :global(button) {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-alb);
+  }
+
+  .urm-lista :global(.urm-notita) {
+    color: var(--color-gri);
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 55%;
+  }
+</style>
+
+<script>
+  import {
+    deseneazaLuna,
+    dataLunga,
+    dinIso,
+    ocupate,
+    seteaza,
+    notita,
+    seteazaNotita,
+    reseteaza,
+    azi,
+    iso,
+    LUNI,
+  } from '../../scripts/calendar';
+
+  const PIN = '2010'; // TODO(real): autentificare reală
+  const SESIUNE = 'condor-admin';
+
+  const poarta = document.querySelector<HTMLElement>('[data-poarta]')!;
+  const panou = document.querySelector<HTMLElement>('[data-panou]')!;
+  const pinForm = document.querySelector<HTMLFormElement>('[data-pin-form]')!;
+  const pin = document.querySelector<HTMLInputElement>('[data-pin]')!;
+  const pinEroare = document.querySelector<HTMLElement>('[data-pin-eroare]')!;
+
+  const grila = document.querySelector<HTMLElement>('[data-grila]')!;
+  const eticheta = document.querySelector<HTMLElement>('[data-luna]')!;
+  const inapoi = document.querySelector<HTMLButtonElement>('[data-inapoi]')!;
+  const inainte = document.querySelector<HTMLButtonElement>('[data-inainte]')!;
+  const ziGol = document.querySelector<HTMLElement>('[data-zi-gol]')!;
+  const ziPlin = document.querySelector<HTMLElement>('[data-zi-plin]')!;
+  const ziData = document.querySelector<HTMLElement>('[data-zi-data]')!;
+  const ziStare = document.querySelector<HTMLElement>('[data-zi-stare]')!;
+  const comuta = document.querySelector<HTMLButtonElement>('[data-comuta]')!;
+  const notitaBloc = document.querySelector<HTMLElement>('[data-notita-bloc]')!;
+  const notitaCamp = document.querySelector<HTMLTextAreaElement>('[data-notita]')!;
+  const urm = document.querySelector<HTMLElement>('[data-urm]')!;
+  const reset = document.querySelector<HTMLButtonElement>('[data-reset]')!;
+
+  const start = azi();
+  const prima = { an: start.getFullYear(), luna: start.getMonth() };
+  let curent = { ...prima };
+  let selectata: string | null = null;
+
+  const indice = (a: { an: number; luna: number }) => (a.an - prima.an) * 12 + (a.luna - prima.luna);
+
+  function deseneaza() {
+    eticheta.textContent = `${LUNI[curent.luna][0].toUpperCase()}${LUNI[curent.luna].slice(1)} ${curent.an}`;
+    inapoi.disabled = indice(curent) <= 0;
+    inainte.disabled = indice(curent) >= 23;
+    deseneazaLuna({ container: grila, an: curent.an, luna: curent.luna, selectata, mod: 'admin', laClic: alege });
+    lista();
+  }
+
+  function arataZi() {
+    if (!selectata) return;
+    const ocupat = ocupate().has(selectata);
+    ziGol.hidden = true;
+    ziPlin.hidden = false;
+    ziData.textContent = dataLunga(selectata);
+    ziStare.textContent = ocupat ? 'Ocupată: pe site apare „Ocupat”.' : 'Liberă: clienții o pot rezerva.';
+    ziStare.style.color = ocupat ? 'var(--color-alb)' : 'var(--color-liber)';
+    comuta.textContent = ocupat ? 'Marchează liberă' : 'Marchează ocupată';
+    comuta.className = `btn w-full mt-4 ${ocupat ? 'btn-elibereaza' : 'btn-ocupa'}`;
+    notitaBloc.hidden = !ocupat;
+    notitaCamp.value = notita(selectata);
+  }
+
+  function alege(data: string) {
+    selectata = data;
+    arataZi();
+    deseneaza();
+  }
+
+  comuta.addEventListener('click', () => {
+    if (!selectata) return;
+    seteaza(selectata, !ocupate().has(selectata));
+    arataZi();
+    deseneaza();
+  });
+
+  notitaCamp.addEventListener('change', () => {
+    if (!selectata) return;
+    seteazaNotita(selectata, notitaCamp.value);
+    deseneaza();
+  });
+
+  function lista() {
+    const ocup = [...ocupate()].filter((d) => d >= iso(start)).sort().slice(0, 12);
+    urm.replaceChildren(
+      ...ocup.map((d) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        const dt = dinIso(d);
+        b.textContent = `${dt.getDate()} ${LUNI[dt.getMonth()]} ${dt.getFullYear()}`;
+        b.addEventListener('click', () => {
+          curent = { an: dt.getFullYear(), luna: dt.getMonth() };
+          alege(d);
+        });
+        const n = document.createElement('span');
+        n.className = 'urm-notita';
+        n.textContent = notita(d);
+        li.append(b, n);
+        return li;
+      }),
+    );
+  }
+
+  const muta = (pas: number) => {
+    const d = new Date(curent.an, curent.luna + pas, 1);
+    curent = { an: d.getFullYear(), luna: d.getMonth() };
+    deseneaza();
+  };
+  inapoi.addEventListener('click', () => muta(-1));
+  inainte.addEventListener('click', () => muta(1));
+
+  reset.addEventListener('click', () => {
+    reseteaza();
+    selectata = null;
+    ziGol.hidden = false;
+    ziPlin.hidden = true;
+    deseneaza();
+  });
+
+  const deschide = () => {
+    poarta.hidden = true;
+    panou.hidden = false;
+    deseneaza();
+  };
+
+  pinForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (pin.value === PIN) {
+      sessionStorage.setItem(SESIUNE, '1');
+      deschide();
+    } else {
+      pinEroare.hidden = false;
+      pin.select();
+    }
+  });
+
+  if (sessionStorage.getItem(SESIUNE)) deschide();
+</script>

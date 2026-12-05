@@ -1,0 +1,168 @@
+---
+// Clipul de YouTube (încărcat abia la clic, ca să nu îngreuneze pagina) + rețelele, ca butoanele cu contur
+// „Trupa Atelier [Facebook] [Instagram]” de la Atelier. Cât timp site.youtubeVideoId e gol, clicul deschide TikTok-ul lor
+// (acolo sunt clipurile de la nunți, 5 dec 2026; canalul de YouTube nu se găsește încă).
+import { Image } from 'astro:assets';
+import coperta from '../assets/video-coperta.jpg';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const retele = [
+  { name: 'tiktok' as const, label: 'TikTok', href: site.socials.tiktok },
+  { name: 'facebook' as const, label: 'Facebook', href: site.socials.facebook },
+  { name: 'youtube' as const, label: 'YouTube', href: site.socials.youtube },
+  { name: 'instagram' as const, label: 'Instagram', href: site.socials.instagram },
+];
+---
+
+<section id="video" class="sectiune video" aria-labelledby="video-titlu">
+  <div class="cadru">
+    <h2 id="video-titlu" class="titlu-linie apare">Ne vedeți live</h2>
+    <p class="intro apare">
+      Înainte să ne chemați la nuntă, ascultați-ne. Fragmente de la nunțile și botezurile la care am cântat găsiți pe
+      TikTok și pe Facebook.
+    </p>
+
+    <div class="player apare" data-player data-video={site.youtubeVideoId} data-canal={site.socials.tiktok}>
+      <button class="player-coperta" type="button" data-play>
+        <Image src={coperta} alt="" widths={[640, 1179]} sizes="(min-width: 960px) 900px, 100vw" loading="lazy" />
+        <span class="player-play"><Icon name="play" size={30} /></span>
+        <span class="player-titlu">
+          <span>{site.name}, live la nuntă</span>
+          <span class="player-yt"><Icon name="youtube" size={16} /> YouTube</span>
+        </span>
+        <span class="sr-only">Pornește clipul</span>
+      </button>
+    </div>
+
+    <ul class="retele apare" aria-label="Rețele sociale">
+      {
+        retele.map((r) => (
+          <li>
+            <a class="btn btn-contur retea" href={r.href} target="_blank" rel="noopener">
+              <Icon name={r.name} size={18} />
+              {r.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .player {
+    position: relative;
+    max-width: 900px;
+    margin: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem) auto 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-panou);
+  }
+
+  .player :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .player-coperta {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  .player-coperta :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) saturate(0.9);
+    transition: filter 220ms var(--ease);
+  }
+
+  .player-coperta:hover :global(img) {
+    filter: brightness(0.7) saturate(0.95);
+  }
+
+  .player-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 74px;
+    height: 74px;
+    margin: -37px 0 0 -37px;
+    border-radius: 50%;
+    background: var(--color-rosu);
+    color: #fff;
+    padding-left: 4px;
+    transition:
+      transform 220ms var(--ease),
+      background-color 220ms var(--ease);
+  }
+
+  .player-coperta:hover .player-play {
+    transform: scale(1.06);
+    background: var(--color-rosu-2);
+  }
+
+  .player-titlu {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.5rem 1.1rem 0.9rem;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent);
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .player-yt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .retele {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .retea {
+    min-width: 10.5rem;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-player]').forEach((player) => {
+    const buton = player.querySelector<HTMLButtonElement>('[data-play]')!;
+    buton.addEventListener('click', () => {
+      const id = player.dataset.video;
+      if (!id) {
+        // TODO(real): fără ID de clip, trimitem la canal
+        window.open(player.dataset.canal, '_blank', 'noopener');
+        return;
+      }
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = 'Condor Music Events, clip live';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+    });
+  });
+</script>

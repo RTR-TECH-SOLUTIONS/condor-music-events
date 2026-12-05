@@ -1,0 +1,331 @@
+---
+// Calendarul public: clientul vede doar dacă data e liberă sau ocupată. Pe o dată liberă primește butonul de WhatsApp
+// cu data deja scrisă în mesaj. Datele le bifează formația în /admin (demo) – vezi src/scripts/calendar.ts.
+// Așezare în stilul Atelier: titlu între linii, apoi un panou #171717 cu calendarul și coloana cu data aleasă.
+import '../styles/calendar.css';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="disponibilitate" class="sectiune disp" aria-labelledby="disp-titlu">
+  <div class="cadru">
+    <h2 id="disp-titlu" class="titlu-linie apare">Verificați dacă data e liberă</h2>
+    <p class="intro apare">
+      Calendarul îl ținem noi la zi. Vedeți doar dacă ziua e liberă sau ocupată; pe o zi liberă ne scrieți direct pe
+      WhatsApp și o reținem pentru voi.
+    </p>
+
+    <div class="panou grila apare">
+      <div class="cal" data-cal>
+        <div class="cal-cap">
+          <p class="cal-luna" data-luna aria-live="polite"></p>
+          <div class="cal-nav">
+            <button type="button" data-inapoi aria-label="Luna anterioară"><Icon name="left" size={20} /></button>
+            <button type="button" data-inainte aria-label="Luna următoare"><Icon name="right" size={20} /></button>
+          </div>
+        </div>
+        <div data-grila></div>
+        <div class="cal-legenda" aria-hidden="true">
+          <span><i class="leg-liber"></i>Liberă</span>
+          <span><i class="leg-ocupat"></i>Ocupată</span>
+          <span><i class="leg-ales"></i>Ziua aleasă</span>
+        </div>
+      </div>
+
+      <aside class="lateral" aria-live="polite">
+        <div class="ales" data-ales>
+          <p class="ales-gol" data-gol>
+            <Icon name="calendar" size={22} />
+            Alegeți o zi liberă din calendar.
+          </p>
+          <div class="ales-plin" data-plin hidden>
+            <p class="ales-stare"><Icon name="check" size={18} /> Data e liberă</p>
+            <p class="ales-data" data-text-data></p>
+            <p class="ales-nota">Ne scrieți data și localitatea, iar noi vă confirmăm pe WhatsApp și vă trimitem oferta.</p>
+            <a class="btn btn-rosu w-full" data-wa href="#" target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={20} />
+              Rezervă data pe WhatsApp
+            </a>
+            <a class="ales-tel" href={site.phoneHref}><Icon name="phone" size={16} /> sau sunați la {site.phoneLocal}</a>
+          </div>
+        </div>
+
+        <div class="cauta">
+          <label for="cauta-data" class="eticheta">Căutați o dată anume</label>
+          <input id="cauta-data" type="date" data-cauta />
+          <p class="cauta-rez" data-cauta-rez></p>
+        </div>
+
+        <div class="sambete">
+          <p class="eticheta">Următoarele sâmbete libere</p>
+          <ul class="sambete-lista" data-sambete></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grila {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  }
+
+  @media (min-width: 1024px) {
+    .grila {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+      padding: 1.75rem;
+    }
+  }
+
+  .lateral {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ales {
+    background: var(--color-negru);
+    border: 1px solid var(--color-chenar);
+    border-radius: var(--radius-card);
+    padding: 1.4rem;
+    min-height: 13rem;
+  }
+
+  .ales-gol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 10rem;
+    color: var(--color-gri);
+  }
+
+  .ales-stare {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-liber);
+  }
+
+  .ales-data {
+    margin-top: 0.35rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--color-alb);
+  }
+
+  .ales-data::first-letter {
+    text-transform: uppercase;
+  }
+
+  .ales-nota {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--color-gri);
+    font-size: 0.95rem;
+  }
+
+  .ales-tel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    color: var(--color-gri);
+  }
+
+  .ales-tel:hover {
+    color: var(--color-alb);
+  }
+
+  .cauta,
+  .sambete {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-chenar);
+  }
+
+  .sambete {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .eticheta {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-alb);
+    margin-bottom: 0.6rem;
+  }
+
+  .cauta input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--color-linie);
+    border-radius: 10px;
+    background: var(--color-negru);
+    font: inherit;
+    color: var(--color-alb);
+  }
+
+  .cauta input:focus {
+    outline: 2px solid var(--color-alb);
+    outline-offset: 1px;
+  }
+
+  .cauta-rez {
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--color-gri);
+  }
+
+  .cauta-rez:empty {
+    display: none;
+  }
+
+  .sambete-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sambete-lista :global(button) {
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--color-liber-chenar);
+    background: var(--color-liber-bg);
+    color: var(--color-liber);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: border-color 150ms var(--ease);
+  }
+
+  .sambete-lista :global(button:hover) {
+    border-color: var(--color-liber);
+  }
+</style>
+
+<script>
+  import { deseneazaLuna, dataLunga, dinIso, ocupate, sambeteLibere, azi, LUNI } from '../scripts/calendar';
+  import { site } from '../data/site';
+
+  const LUNI_INAINTE = 23;
+  const cal = document.querySelector<HTMLElement>('[data-cal]')!;
+  const grila = cal.querySelector<HTMLElement>('[data-grila]')!;
+  const eticheta = cal.querySelector<HTMLElement>('[data-luna]')!;
+  const inapoi = cal.querySelector<HTMLButtonElement>('[data-inapoi]')!;
+  const inainte = cal.querySelector<HTMLButtonElement>('[data-inainte]')!;
+  const gol = document.querySelector<HTMLElement>('[data-gol]')!;
+  const plin = document.querySelector<HTMLElement>('[data-plin]')!;
+  const textData = document.querySelector<HTMLElement>('[data-text-data]')!;
+  const wa = document.querySelector<HTMLAnchorElement>('[data-wa]')!;
+  const cauta = document.querySelector<HTMLInputElement>('[data-cauta]')!;
+  const cautaRez = document.querySelector<HTMLElement>('[data-cauta-rez]')!;
+  const sambete = document.querySelector<HTMLElement>('[data-sambete]')!;
+
+  const start = azi();
+  const primaLuna = { an: start.getFullYear(), luna: start.getMonth() };
+  let curent = { ...primaLuna };
+  let selectata: string | null = null;
+
+  const indice = (a: { an: number; luna: number }) => (a.an - primaLuna.an) * 12 + (a.luna - primaLuna.luna);
+
+  const mesaj = (data: string) =>
+    `Bună ziua! Am văzut pe site că data de ${dataLunga(data)} este liberă. ` +
+    `Ne-ar plăcea să cântați la evenimentul nostru. Tip eveniment: ... Localitate / sală: ...`;
+
+  function alege(data: string) {
+    selectata = data;
+    gol.hidden = true;
+    plin.hidden = false;
+    textData.textContent = dataLunga(data);
+    wa.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mesaj(data))}`;
+    deseneaza();
+  }
+
+  function deseneaza() {
+    eticheta.textContent = `${LUNI[curent.luna][0].toUpperCase()}${LUNI[curent.luna].slice(1)} ${curent.an}`;
+    inapoi.disabled = indice(curent) <= 0;
+    inainte.disabled = indice(curent) >= LUNI_INAINTE;
+    deseneazaLuna({ container: grila, an: curent.an, luna: curent.luna, selectata, mod: 'public', laClic: alege });
+  }
+
+  const muta = (pas: number) => {
+    const d = new Date(curent.an, curent.luna + pas, 1);
+    curent = { an: d.getFullYear(), luna: d.getMonth() };
+    deseneaza();
+  };
+
+  inapoi.addEventListener('click', () => muta(-1));
+  inainte.addEventListener('click', () => muta(1));
+
+  const mergiLa = (data: string) => {
+    const d = dinIso(data);
+    curent = { an: d.getFullYear(), luna: d.getMonth() };
+  };
+
+  cauta.min = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+  cauta.addEventListener('change', () => {
+    const data = cauta.value;
+    if (!data) return;
+    const d = dinIso(data);
+    if (d < start) {
+      cautaRez.textContent = 'Data a trecut.';
+      return;
+    }
+    if (indice({ an: d.getFullYear(), luna: d.getMonth() }) > LUNI_INAINTE) {
+      cautaRez.textContent = 'Pentru date atât de departe, scrieți-ne direct pe WhatsApp.';
+      return;
+    }
+    mergiLa(data);
+    if (ocupate().has(data)) {
+      cautaRez.textContent = `${dataLunga(data)}: ocupată. Uitați-vă la zilele verzi din apropiere.`;
+      selectata = null;
+      gol.hidden = false;
+      plin.hidden = true;
+      deseneaza();
+    } else {
+      cautaRez.textContent = '';
+      alege(data);
+    }
+  });
+
+  function scurtaturi() {
+    sambete.replaceChildren(
+      ...sambeteLibere(6).map((data) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        const d = dinIso(data);
+        b.textContent = `${d.getDate()} ${LUNI[d.getMonth()].slice(0, 3)}${d.getFullYear() !== start.getFullYear() ? ` ${d.getFullYear()}` : ''}`;
+        b.setAttribute('aria-label', `Alege ${dataLunga(data)}`);
+        b.addEventListener('click', () => {
+          mergiLa(data);
+          alege(data);
+        });
+        li.append(b);
+        return li;
+      }),
+    );
+  }
+
+  deseneaza();
+  scurtaturi();
+
+  // dacă formația schimbă ceva în /admin în alt tab, calendarul se actualizează
+  window.addEventListener('storage', () => {
+    deseneaza();
+    scurtaturi();
+  });
+</script>

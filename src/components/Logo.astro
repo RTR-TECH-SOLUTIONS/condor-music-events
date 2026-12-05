@@ -1,0 +1,42 @@
+---
+// Sigla formației, cea de pe site-ul și afișele lor (condorul auriu cu discul și notele, „Condor Music Events”).
+// Sursa: _material/site-condor/logo_condor-removebg-preview.png (410 px, fundal transparent), tăiată de
+// scripts/poze-site.sh. TODO(real): sigla în vector sau la rezoluție mare, de la formație.
+// Linkurile care o cuprind au deja aria-label, deci imaginea are alt gol.
+import { Image } from 'astro:assets';
+import sigla from '../assets/logo-condor.png';
+
+interface Props {
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+
+const { size = 'sm', class: cls } = Astro.props;
+---
+
+<Image
+  src={sigla}
+  alt=""
+  widths={size === 'lg' ? [240, 368] : [120, 240]}
+  sizes={size === 'lg' ? '120px' : '68px'}
+  class:list={['logo', `logo-${size}`, cls]}
+  loading={size === 'lg' ? 'lazy' : 'eager'}
+/>
+
+<style>
+  .logo {
+    display: block;
+    width: auto;
+    height: 56px;
+  }
+
+  @media (min-width: 1080px) {
+    .logo-sm {
+      height: 68px;
+    }
+  }
+
+  .logo-lg {
+    height: clamp(96px, 80px + 3vw, 120px);
+  }
+</style>
