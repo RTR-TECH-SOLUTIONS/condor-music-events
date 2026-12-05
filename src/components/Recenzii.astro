@@ -103,7 +103,8 @@ import { recenzii } from '../data/site';
     font-weight: 700;
     line-height: 0.6;
     height: 1.6rem;
-    color: #4a4a4a;
+    color: var(--color-auriu-semn);
+    opacity: 0.55;
   }
 
   .rec-jos .ghilimea {
@@ -113,7 +114,7 @@ import { recenzii } from '../data/site';
   .linie {
     flex: 1;
     height: 1px;
-    background: linear-gradient(to right, rgb(217 45 32 / 0.9), rgb(217 45 32 / 0.15));
+    background: linear-gradient(to right, var(--color-auriu-semn), color-mix(in srgb, var(--color-auriu-semn) 15%, transparent));
   }
 
   .rec-jos {
@@ -122,7 +123,7 @@ import { recenzii } from '../data/site';
   }
 
   .rec-jos .linie {
-    background: linear-gradient(to left, rgb(217 45 32 / 0.15), rgb(217 45 32 / 0.9));
+    background: linear-gradient(to left, color-mix(in srgb, var(--color-auriu-semn) 15%, transparent), var(--color-auriu-semn));
   }
 
   .stele {
@@ -180,7 +181,7 @@ import { recenzii } from '../data/site';
 
   .puncte button[aria-current='true'] {
     width: 26px;
-    background: var(--color-rosu);
+    background: var(--color-auriu);
   }
 </style>
 

@@ -16,8 +16,8 @@ const acces = [...nav, { href: '#despre', label: 'La ce evenimente cântăm' }, 
       <a href="#acasa" class="logo-link" aria-label="Condor Music Events, începutul paginii"><Logo size="lg" /></a>
       <p class="apel">Sunați acum pentru programări la nunți, botezuri și petreceri în {an + 1}.</p>
       <div class="butoane">
-        <a class="btn btn-rosu btn-mic" href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneLocal}</a>
-        <a class="btn btn-rosu btn-mic" href={waLink(waIntro)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> Scrieți-ne pe WhatsApp</a>
+        <a class="btn btn-auriu btn-mic" href={site.phoneHref}><Icon name="phone" size={16} /> {site.phoneLocal}</a>
+        <a class="btn btn-auriu btn-mic" href={waLink(waIntro)} target="_blank" rel="noopener"><Icon name="whatsapp" size={17} /> Scrieți-ne pe WhatsApp</a>
       </div>
       <p class="despre">
         <strong>{site.name}</strong> este o formație live pentru nunți, botezuri și petreceri private: trei voci, orgă,
@@ -121,11 +121,14 @@ const acces = [...nav, { href: '#despre', label: 'La ce evenimente cântăm' }, 
     height: 36px;
     border-radius: 6px;
     background: var(--color-negru);
-    transition: background-color 160ms var(--ease);
+    transition:
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
   }
 
   .retele a:hover {
-    background: var(--color-rosu);
+    background: var(--color-auriu);
+    color: var(--color-pe-auriu);
   }
 
   .acces {

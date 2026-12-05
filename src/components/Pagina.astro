@@ -1,0 +1,45 @@
+---
+// Pagina întreagă, folosită de ambele variante de culori: / (negru cu auriu) și /crem/ (crem cu auriu, scris negru).
+// Structura după trupa-atelier.ro (aleasă de Mario, 5 dec 2026), plus ce a cerut formația: echipa cu descrieri,
+// video + rețele, calendarul de disponibilitate și WhatsApp.
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Servicii from './Servicii.astro';
+import Despre from './Despre.astro';
+import Echipa from './Echipa.astro';
+import Recenzii from './Recenzii.astro';
+import Video from './Video.astro';
+import Disponibilitate from './Disponibilitate.astro';
+import Contact from './Contact.astro';
+import Intrebari from './Intrebari.astro';
+import Footer from './Footer.astro';
+import WhatsAppFlotant from './WhatsAppFlotant.astro';
+
+interface Props {
+  tema?: 'negru' | 'crem';
+}
+
+const { tema = 'negru' } = Astro.props;
+---
+
+<Layout
+  title="Condor Music Events · formație de nuntă, muzică live"
+  description="Condor Music Events: formație live pentru nunți, botezuri și petreceri private, cu DJ, sonorizare și lumini. Verificați dacă data voastră e liberă și scrieți-ne pe WhatsApp."
+  tema={tema}
+>
+  <Header />
+  <main>
+    <Hero />
+    <Servicii />
+    <Despre />
+    <Echipa />
+    <Recenzii />
+    <Video />
+    <Disponibilitate />
+    <Contact />
+    <Intrebari />
+  </main>
+  <Footer />
+  <WhatsAppFlotant />
+</Layout>

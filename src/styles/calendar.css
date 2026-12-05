@@ -104,8 +104,8 @@
 }
 
 .cal-ocupat {
-  background: repeating-linear-gradient(-45deg, #1c1c1c 0 6px, #262626 6px 7px);
-  color: #8a8a8a;
+  background: repeating-linear-gradient(-45deg, var(--hasura-1) 0 6px, var(--hasura-2) 6px 7px);
+  color: var(--cal-ocupat);
 }
 
 .cal-ocupat .cal-nr {
@@ -114,7 +114,7 @@
 }
 
 .cal-trecut {
-  color: #4d4d4d;
+  color: var(--cal-trecut);
 }
 
 .cal-weekend.cal-liber .cal-nr {
@@ -140,7 +140,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-rosu-lit);
+  background: var(--color-auriu-lit);
 }
 
 .cal-legenda {
@@ -170,7 +170,7 @@
 }
 
 .leg-ocupat {
-  background: repeating-linear-gradient(-45deg, #1c1c1c 0 4px, #2e2e2e 4px 5px);
+  background: repeating-linear-gradient(-45deg, var(--hasura-1) 0 4px, var(--hasura-2) 4px 5px);
   box-shadow: inset 0 0 0 1px var(--color-linie);
 }
 
@@ -182,7 +182,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-rosu-lit);
+  background: var(--color-auriu-lit);
 }
 
 @media (max-width: 420px) {

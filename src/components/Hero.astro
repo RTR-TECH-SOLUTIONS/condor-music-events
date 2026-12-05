@@ -104,20 +104,20 @@ import { site, yearsActive } from '../data/site';
       background:
         linear-gradient(
           to bottom,
-          rgb(0 0 0 / 0.86) 0,
-          rgb(0 0 0 / 0.76) 28%,
-          rgb(0 0 0 / 0.3) 40%,
-          rgb(0 0 0 / 0) 48%
+          rgb(var(--fond-rgb) / 0.86) 0,
+          rgb(var(--fond-rgb) / 0.76) 28%,
+          rgb(var(--fond-rgb) / 0.3) 40%,
+          rgb(var(--fond-rgb) / 0) 48%
         ),
-        linear-gradient(to top, #000 0, rgb(0 0 0 / 0.55) 9%, rgb(0 0 0 / 0) 24%),
-        rgb(0 0 0 / 0.08);
+        linear-gradient(to top, var(--color-negru) 0, rgb(var(--fond-rgb) / 0.55) 9%, rgb(var(--fond-rgb) / 0) 24%),
+        rgb(var(--fond-rgb) / 0.08);
     }
 
     .hero-text h1,
     .hero-text p {
       text-shadow:
-        0 1px 2px rgb(0 0 0 / 0.5),
-        0 0 22px rgb(0 0 0 / 0.55);
+        0 1px 2px rgb(var(--fond-rgb) / 0.5),
+        0 0 22px rgb(var(--fond-rgb) / 0.55);
     }
   }
 </style>

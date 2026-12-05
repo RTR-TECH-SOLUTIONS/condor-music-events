@@ -5,18 +5,20 @@ import { u } from '../data/site';
 interface Props {
   title: string;
   description: string;
+  /** „negru”: negru cu auriu (varianta principală); „crem”: crem cu auriu și scris negru (src/pages/crem/). */
+  tema?: 'negru' | 'crem';
 }
 
-const { title, description } = Astro.props;
+const { title, description, tema = 'negru' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="ro">
+<html lang="ro" data-tema={tema}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content={tema === 'crem' ? '#f4efe6' : '#000000'} />
     <!-- demo de prezentare: nu se indexează. TODO(real): se scoate la lansare. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href={u('/favicon.png')} type="image/png" />

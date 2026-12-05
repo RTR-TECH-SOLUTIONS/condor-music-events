@@ -1,10 +1,12 @@
 ---
-// Sigla formației, cea de pe site-ul și afișele lor (condorul auriu cu discul și notele, „Condor Music Events”).
-// Sursa: _material/site-condor/logo_condor-removebg-preview.png (410 px, fundal transparent), tăiată de
-// scripts/poze-site.sh. TODO(real): sigla în vector sau la rezoluție mare, de la formație.
-// Linkurile care o cuprind au deja aria-label, deci imaginea are alt gol.
-import { Image } from 'astro:assets';
-import sigla from '../assets/logo-condor.png';
+// Sigla nouă (5 dec 2026). Florin a cerut „un logo mai bun decât cel pe care l-am făcut” și culorile negru cu auriu
+// sau crem cu auriu și scris negru (coperta cărții „Croitorul de nunți” de Mihai Trif). Am păstrat ideea siglei lor
+// (aripi + disc), desenată curat, cu „CONDOR” în Cormorant Garamond și „MUSIC EVENTS” rărit, între două linii.
+// Semnul e auriu, numele are culoarea textului din jur, deci sigla merge și pe negru, și pe crem.
+// Fișierele pentru rețele (PNG pe negru, pe crem, transparent, avatar) sunt în _material/logo-nou/ (scripts/logo-png.cjs).
+// Linkurile care o cuprind au deja aria-label, deci sigla e ascunsă cititoarelor de ecran.
+import '@fontsource/cormorant-garamond/latin-600.css';
+import Semn from './Semn.astro';
 
 interface Props {
   size?: 'sm' | 'lg';
@@ -14,29 +16,68 @@ interface Props {
 const { size = 'sm', class: cls } = Astro.props;
 ---
 
-<Image
-  src={sigla}
-  alt=""
-  widths={size === 'lg' ? [240, 368] : [120, 240]}
-  sizes={size === 'lg' ? '120px' : '68px'}
-  class:list={['logo', `logo-${size}`, cls]}
-  loading={size === 'lg' ? 'lazy' : 'eager'}
-/>
+<span class:list={['logo', `logo-${size}`, cls]} aria-hidden="true">
+  <Semn class="logo-semn" />
+  <span class="logo-nume">Condor</span>
+  <span class="logo-sub">Music Events</span>
+</span>
 
 <style>
   .logo {
-    display: block;
-    width: auto;
-    height: 56px;
+    --s: 1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-family: var(--font-logo);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .logo :global(.logo-semn) {
+    width: calc(64px * var(--s));
+    color: var(--color-auriu-semn);
+  }
+
+  .logo-nume {
+    margin-top: calc(5px * var(--s));
+    /* rărirea e și la dreapta ultimei litere; marginea negativă o compensează, ca numele să stea centrat */
+    margin-right: -0.14em;
+    font-size: calc(21px * var(--s));
+    letter-spacing: 0.14em;
+    color: var(--color-alb);
+  }
+
+  .logo-sub {
+    display: flex;
+    align-items: center;
+    gap: calc(6px * var(--s));
+    margin-top: calc(4px * var(--s));
+    font-size: calc(8px * var(--s));
+    letter-spacing: 0.36em;
+    color: var(--color-auriu-lit);
+  }
+
+  .logo-lg .logo-sub::before,
+  .logo-lg .logo-sub::after {
+    content: '';
+    width: 1.9em;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .logo-lg .logo-sub::after {
+    margin-left: -0.36em;
   }
 
   @media (min-width: 1080px) {
     .logo-sm {
-      height: 68px;
+      --s: 1.2;
     }
   }
 
   .logo-lg {
-    height: clamp(96px, 80px + 3vw, 120px);
+    --s: 1.9;
   }
 </style>

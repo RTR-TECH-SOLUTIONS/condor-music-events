@@ -1,5 +1,5 @@
 ---
-// Cererea de ofertă, ca blocul „Cauți o formație de nuntă?” de la Trupa Atelier: întrebarea mare, un rând, butonul roșu.
+// Cererea de ofertă, ca blocul „Cauți o formație de nuntă?” de la Trupa Atelier: întrebarea mare, un rând, butonul auriu.
 // Aici butonul e formularul: câmpurile se pun într-un mesaj de WhatsApp către formație (nu se trimite nimic pe server).
 import Icon from './Icon.astro';
 import { site, waLink, waIntro } from '../data/site';
@@ -47,7 +47,7 @@ import { site, waLink, waIntro } from '../data/site';
         <textarea id="f-mesaj" name="mesaj" rows="3" placeholder="ex. vrem mai multă muzică populară, avem și moment de dans al mirilor"></textarea>
       </div>
       <p class="eroare camp-lat" data-eroare role="alert" hidden>Completați tipul evenimentului, data, localitatea și numele.</p>
-      <button class="btn btn-rosu camp-lat trimite" type="submit">
+      <button class="btn btn-auriu camp-lat trimite" type="submit">
         <Icon name="whatsapp" size={20} />
         Cere o ofertă pe WhatsApp
       </button>
@@ -130,7 +130,7 @@ import { site, waLink, waIntro } from '../data/site';
   }
 
   .camp ::placeholder {
-    color: #6e6e6e;
+    color: var(--color-gri-2);
   }
 
   .camp textarea {
@@ -146,11 +146,11 @@ import { site, waLink, waIntro } from '../data/site';
   }
 
   .camp .invalid {
-    border-color: var(--color-rosu-lit);
+    border-color: var(--color-eroare);
   }
 
   .eroare {
-    color: var(--color-rosu-lit);
+    color: var(--color-eroare);
     font-size: 0.92rem;
     font-weight: 600;
   }

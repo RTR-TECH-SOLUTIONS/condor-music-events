@@ -1,0 +1,42 @@
+---
+// Semnul din sigla nouă: aripi de condor în jurul unui disc de vinil (generat de scripts/semn-condor.py).
+// Golul dintre disc și aripi și șanțurile discului sunt tăiate cu o mască, deci semnul merge pe orice fundal.
+// Culoarea vine din `color` (currentColor).
+interface Props {
+  class?: string;
+}
+
+const { class: cls } = Astro.props;
+const id = `semn-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg class:list={['semn', cls]} viewBox="0 -7 260 70" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id={id} maskUnits="userSpaceOnUse" x="0" y="-20" width="260" height="110">
+      <rect x="0" y="-20" width="260" height="110" fill="#fff"></rect>
+      <circle cx="130" cy="40" r="20.1"></circle>
+      <circle cx="130" cy="40" r="17.5" fill="#fff"></circle>
+      <circle cx="130" cy="40" r="11.9" fill="none" stroke="#000" stroke-width="0.9"></circle>
+      <circle cx="130" cy="40" r="6.65"></circle>
+      <circle cx="130" cy="40" r="5.25" fill="#fff"></circle>
+      <circle cx="130" cy="40" r="1.58"></circle>
+    </mask>
+  </defs>
+  <g mask={`url(#${id})`} fill="currentColor">
+    <path
+      d="M146 36C171 16 211-2 259-6Q227.31 10.14 209.67 26.07Q233.04 17.18 254 9Q224.34 21.03 208 33.6Q228.2 27.94 246 23Q218.81 31.45 203.9 41.09Q220.15 38.19 234 36Q210.63 41.09 197.97 47.98Q209.69 47.13 219 47Q199.65 49.47 189.2 54.22Q196.3 54.75 201 56Q186.18 56.3 178.12 59.28Q180.76 60.28 181 62Q165 63 146 58Q141 46 146 36Z"
+    ></path>
+    <path
+      d="M114 36C89 16 49-2 1-6Q32.69 10.14 50.33 26.07Q26.96 17.18 6 9Q35.66 21.03 52 33.6Q31.8 27.94 14 23Q41.19 31.45 56.1 41.09Q39.85 38.19 26 36Q49.37 41.09 62.03 47.98Q50.31 47.13 41 47Q60.35 49.47 70.8 54.22Q63.7 54.75 59 56Q73.82 56.3 81.88 59.28Q79.24 60.28 79 62Q95 63 114 58Q119 46 114 36Z"
+    ></path>
+    <circle cx="130" cy="40" r="17.5"></circle>
+  </g>
+</svg>
+
+<style>
+  .semn {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+</style>

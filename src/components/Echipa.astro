@@ -1,5 +1,5 @@
 ---
-// Echipa, ca pagina „Componența” de la Trupa Atelier: titlu mare cu o parte în roșu, un paragraf, apoi panoul
+// Echipa, ca pagina „Componența” de la Trupa Atelier: titlu mare cu o parte în auriu, un paragraf, apoi panoul
 // cu portrete înalte, rolul (serif) și rândul scris de ei pe site. Portretele sunt cele de studio de pe
 // condormusicevents.ro (scripts/poze-site.sh), pe alb. Titlul e tot al lor: „Oamenii din spatele muzicii”.
 // TODO(real): prenumele fiecăruia.
@@ -15,7 +15,7 @@ const poza = (i: number) => poze[`../assets/membri/${i + 1}.jpg`].default;
   <div class="cadru">
     <div class="cap apare">
       <p class="cap-mic">{site.name} · Trupa</p>
-      <h2 id="echipa-titlu">Oamenii din spatele <span class="rosu">muzicii</span></h2>
+      <h2 id="echipa-titlu">Oamenii din spatele <span class="auriu">muzicii</span></h2>
       <p class="cap-text">
         Două soliste și un solist, orgă, vioară și saxofon, iar între programe Florin la pupitrul de DJ. Îi vedeți pe
         toți șapte și în poza de sus: ei sunt cei care cântă la evenimentul vostru.
@@ -52,7 +52,7 @@ const poza = (i: number) => poze[`../assets/membri/${i + 1}.jpg`].default;
   .cap-mic {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--color-rosu-lit);
+    color: var(--color-auriu-lit);
   }
 
   .cap h2 {
@@ -60,8 +60,8 @@ const poza = (i: number) => poze[`../assets/membri/${i + 1}.jpg`].default;
     font-size: clamp(1.85rem, 1.4rem + 1.9vw, 3rem);
   }
 
-  .rosu {
-    color: var(--color-rosu-lit);
+  .auriu {
+    color: var(--color-auriu-lit);
   }
 
   .cap-text {

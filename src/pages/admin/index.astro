@@ -27,7 +27,7 @@ import { u } from '../../data/site';
         <form class="mt-6 flex gap-2" data-pin-form>
           <label for="pin" class="sr-only">PIN</label>
           <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="6" data-pin />
-          <button class="btn btn-rosu" type="submit">Intră</button>
+          <button class="btn btn-auriu" type="submit">Intră</button>
         </form>
         <p class="mt-3 text-[0.88rem] text-gri">Pentru prezentare, PIN-ul este <strong>2010</strong>.</p>
         <p class="pin-eroare" data-pin-eroare role="alert" hidden>PIN greșit.</p>
@@ -86,14 +86,14 @@ import { u } from '../../data/site';
 
 <style>
   .ad-antet {
-    height: 72px;
+    height: 88px; /* sigla nouă are semnul deasupra numelui */
     background: var(--color-negru);
     color: var(--color-alb);
     border-bottom: 1px solid var(--color-chenar);
   }
 
   .ad {
-    min-height: calc(100svh - 72px);
+    min-height: calc(100svh - 88px);
     padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
   }
 
@@ -128,7 +128,7 @@ import { u } from '../../data/site';
 
   .pin-eroare {
     margin-top: 0.75rem;
-    color: var(--color-rosu-lit);
+    color: var(--color-eroare);
     font-weight: 600;
   }
 
@@ -197,7 +197,7 @@ import { u } from '../../data/site';
   }
 
   .zi :global(.btn-elibereaza) {
-    border: 1px solid rgb(250 250 250 / 0.85);
+    border: 1px solid rgb(var(--cerneala-rgb) / 0.85);
     color: var(--color-alb);
   }
 
