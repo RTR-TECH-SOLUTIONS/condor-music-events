@@ -98,6 +98,79 @@
   color-scheme: light;
 }
 
+/*
+  Varianta „ca în poză” (Florin, 6 dec 2026: „folosiți doar aceste culori și scrisul cu negru”, apoi „faceți vă rog și
+  varianta aceasta”). Culorile sunt luate din captura lui cu coperta: crem cald #e8d6c0 și auriu-miere #e0ba74, scris negru.
+  Fundalul paginii e crem; sus, Trupa, Contactul și subsolul stau pe auriu plin, ca banda de pe copertă.
+  Pe auriu butoanele devin negre, iar panourile (cardurile, formularul) rămân crem.
+*/
+:root[data-tema='aur'],
+:root[data-tema='aur'] :is(.hero, .echipa, .contact) .panou {
+  --color-negru: #ecdcc6;
+  --color-panou: #f6ecde;
+  --color-panou-2: #faf3e9;
+  --color-chenar: #dcc7a8;
+  --color-linie: #cdb48f;
+  --color-alb: #14110c;
+  --color-text: #2a2218;
+  --color-gri: #574632;
+  --color-gri-2: #6a5741;
+
+  --color-auriu: #e0ba74;
+  --color-auriu-2: #d4a95c;
+  --color-auriu-lit: #6e4c10;
+  --color-auriu-semn: #9a7028;
+  --color-pe-auriu: #14110c;
+
+  --color-eroare: #b42318;
+  --color-stea: #c98a14;
+
+  --color-liber: #6e4c10;
+  --color-liber-bg: #f8e7c2;
+  --color-liber-chenar: #d9b56c;
+
+  --fond-rgb: 236 220 198;
+  --cerneala-rgb: 20 17 12;
+  --hasura-1: #e9dcc7;
+  --hasura-2: #d3bf9f;
+  --cal-ocupat: #6a5741;
+  --cal-trecut: #b09c7c;
+  color-scheme: light;
+}
+
+:root[data-tema='aur'] :is(.hero, .echipa, .contact, .subsol) {
+  --color-negru: #e0ba74;
+  --fond-rgb: 224 186 116;
+  --color-chenar: #c9a35c;
+  --color-linie: #b8914a;
+  --color-text: #1c160d;
+  --color-gri: #3f3018;
+  --color-gri-2: #4a3a20;
+  --color-auriu-lit: #3d2b0a;
+  --color-auriu-semn: #14110c;
+  /* pe auriu, butoanele sunt negre cu scris crem */
+  --color-auriu: #14110c;
+  --color-auriu-2: #2e2619;
+  --color-pe-auriu: #f6ecde;
+  background: var(--color-negru);
+  color: var(--color-text);
+}
+
+:root[data-tema='aur'] :is(.hero, .echipa, .contact) .panou {
+  color: var(--color-text);
+}
+
+/* subsolul e auriu în întregime; banda de jos și pătratele rețelelor sunt un auriu mai închis */
+:root[data-tema='aur'] .subsol {
+  --color-panou: #e0ba74;
+  --color-negru: #d6ad62;
+}
+
+/* antetul rămâne crem plin, ca sigla aurie să se vadă și peste poza de sus, care stă pe auriu */
+:root[data-tema='aur'] .antet {
+  background: rgb(var(--fond-rgb) / 0.97);
+}
+
 @media (max-width: 1079px) {
   :root {
     --header-h: 66px;

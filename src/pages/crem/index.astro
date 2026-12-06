@@ -1,19 +1,7 @@
 ---
-// Florin a primit și linkul /crem/ (5 dec 2026). Varianta crem e acum pagina principală, deci linkul vechi trimite acolo.
-import { u } from '../../data/site';
-const acasa = u('/');
+// Varianta crem palidă cu auriu și scris negru (5 dec 2026), păstrată ca Florin s-o poată compara cu cea „ca în poză”
+// de pe pagina principală. Aceeași pagină, doar alte culori (global.css, :root[data-tema='crem']).
+import Pagina from '../../components/Pagina.astro';
 ---
 
-<!doctype html>
-<html lang="ro">
-  <head>
-    <meta charset="utf-8" />
-    <title>Condor Music Events</title>
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={acasa} />
-    <meta http-equiv="refresh" content={`0; url=${acasa}`} />
-  </head>
-  <body>
-    <a href={acasa}>Condor Music Events</a>
-  </body>
-</html>
+<Pagina tema="crem" />
