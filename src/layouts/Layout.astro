@@ -5,7 +5,7 @@ import { u } from '../data/site';
 interface Props {
   title: string;
   description: string;
-  /** „aur”: culorile din poza trimisă de Florin, crem cald și auriu plin, scris negru (implicită, 6 dec 2026);
+  /** „aur”: fundalul din poza trimisă de Florin, dungi crem / auriu / gri, scris negru (implicită, 6 dec 2026);
    *  „crem”: crem palid cu auriu (src/pages/crem/); „negru”: prima variantă, negru cu auriu. */
   tema?: 'negru' | 'crem' | 'aur';
 }
@@ -19,7 +19,7 @@ const { title, description, tema = 'aur' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={{ negru: '#000000', crem: '#f4efe6', aur: '#ecdcc6' }[tema]} />
+    <meta name="theme-color" content={{ negru: '#000000', crem: '#f4efe6', aur: '#e7d6c2' }[tema]} />
     <!-- demo de prezentare: nu se indexează. TODO(real): se scoate la lansare. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href={u('/favicon.png')} type="image/png" />

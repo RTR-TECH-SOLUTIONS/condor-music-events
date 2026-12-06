@@ -100,21 +100,22 @@
 
 /*
   Varianta „ca în poză” (Florin, 6 dec 2026: „folosiți doar aceste culori și scrisul cu negru”, apoi „faceți vă rog și
-  varianta aceasta”). Culorile sunt luate din captura lui cu coperta: crem cald #e8d6c0 și auriu-miere #e0ba74, scris negru.
-  Fundalul paginii e crem; sus, Trupa, Contactul și subsolul stau pe auriu plin, ca banda de pe copertă.
-  Pe auriu butoanele devin negre, iar panourile (cardurile, formularul) rămân crem.
+  varianta aceasta”). Fundalul e cel din captura lui cu coperta: trei dungi verticale, crem #e7d6c2 în stânga (trecere
+  moale), auriu #e0ba74 la mijloc și gri #cccccc în dreapta, cam în proporțiile din poză. Dungile sunt verticale, deci
+  merg pe toată pagina fără să se repete. Scrisul e negru peste tot; cardurile și formularul stau pe panouri crem.
 */
-:root[data-tema='aur'],
-:root[data-tema='aur'] :is(.hero, .echipa, .contact) .panou {
-  --color-negru: #ecdcc6;
+:root[data-tema='aur'] {
+  --dungi: linear-gradient(to right, #e7d6c2 0, #e7d6c2 33%, #e0ba74 36.5%, #e0ba74 83%, #cccccc 83%, #cccccc 100%);
+
+  --color-negru: #e7d6c2;
   --color-panou: #f6ecde;
   --color-panou-2: #faf3e9;
-  --color-chenar: #dcc7a8;
-  --color-linie: #cdb48f;
+  --color-chenar: #d6c09e;
+  --color-linie: #a8916d;
   --color-alb: #14110c;
-  --color-text: #2a2218;
-  --color-gri: #574632;
-  --color-gri-2: #6a5741;
+  --color-text: #1f1910;
+  --color-gri: #4a3c29;
+  --color-gri-2: #5c4b35;
 
   --color-auriu: #e0ba74;
   --color-auriu-2: #d4a95c;
@@ -129,46 +130,69 @@
   --color-liber-bg: #f8e7c2;
   --color-liber-chenar: #d9b56c;
 
-  --fond-rgb: 236 220 198;
+  --fond-rgb: 231 214 194;
   --cerneala-rgb: 20 17 12;
   --hasura-1: #e9dcc7;
   --hasura-2: #d3bf9f;
-  --cal-ocupat: #6a5741;
+  --cal-ocupat: #5c4b35;
   --cal-trecut: #b09c7c;
   color-scheme: light;
 }
 
-:root[data-tema='aur'] :is(.hero, .echipa, .contact, .subsol) {
-  --color-negru: #e0ba74;
-  --fond-rgb: 224 186 116;
-  --color-chenar: #c9a35c;
-  --color-linie: #b8914a;
-  --color-text: #1c160d;
-  --color-gri: #3f3018;
-  --color-gri-2: #4a3a20;
-  --color-auriu-lit: #3d2b0a;
-  --color-auriu-semn: #14110c;
-  /* pe auriu, butoanele sunt negre cu scris crem */
-  --color-auriu: #14110c;
-  --color-auriu-2: #2e2619;
-  --color-pe-auriu: #f6ecde;
-  background: var(--color-negru);
-  color: var(--color-text);
+:root[data-tema='aur'],
+:root[data-tema='aur'] body {
+  background: var(--dungi);
 }
 
-:root[data-tema='aur'] :is(.hero, .echipa, .contact) .panou {
-  color: var(--color-text);
-}
-
-/* subsolul e auriu în întregime; banda de jos și pătratele rețelelor sunt un auriu mai închis */
-:root[data-tema='aur'] .subsol {
-  --color-panou: #e0ba74;
-  --color-negru: #d6ad62;
-}
-
-/* antetul rămâne crem plin, ca sigla aurie să se vadă și peste poza de sus, care stă pe auriu */
+/* antetul are aceleași dungi, deci se continuă fundalul; !important pentru că antetul își schimbă fundalul la derulare */
 :root[data-tema='aur'] .antet {
-  background: rgb(var(--fond-rgb) / 0.97);
+  background: var(--dungi) !important;
+}
+
+/* sus: titlul direct pe dungi, poza trupei apare sub el (se topește în fundal sus și jos, fără umbrire colorată) */
+:root[data-tema='aur'] .hero {
+  background: transparent;
+}
+
+@media (min-width: 900px) {
+  :root[data-tema='aur'] .hero-poza {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 30%, #000 56%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 30%, #000 56%, #000 88%, transparent 100%);
+  }
+
+  :root[data-tema='aur'] .hero-poza::after {
+    display: none;
+  }
+
+  :root[data-tema='aur'] .hero-text.hero-text :is(h1, p) {
+    text-shadow: none;
+  }
+}
+
+/* butoanele aurii s-ar pierde pe dunga aurie, deci aici sunt negre cu scris crem (merg pe toate trei culorile) */
+:root[data-tema='aur'] .btn-auriu {
+  background: #14110c;
+  color: #f6ecde;
+}
+
+:root[data-tema='aur'] .btn-auriu:hover {
+  background: #3a3024;
+}
+
+/* la fel punctele de la recenzii: cel activ e negru și mai lat */
+:root[data-tema='aur'] .puncte.puncte button {
+  background: #a8916d;
+}
+
+:root[data-tema='aur'] .puncte.puncte button[aria-current='true'] {
+  background: #14110c;
+}
+
+/* subsolul stă tot pe dungi, despărțit de pagină printr-o linie */
+:root[data-tema='aur'] .subsol,
+:root[data-tema='aur'] .subsol .jos {
+  background: transparent;
+  border-top: 1px solid var(--color-linie);
 }
 
 @media (max-width: 1079px) {
