@@ -5,11 +5,11 @@ import { u } from '../data/site';
 interface Props {
   title: string;
   description: string;
-  /** „negru”: negru cu auriu (varianta principală); „crem”: crem cu auriu și scris negru (src/pages/crem/). */
+  /** „crem”: crem cu auriu și scris negru, aleasă de Florin pe 6 dec 2026 (implicită); „negru”: prima variantă, negru cu auriu. */
   tema?: 'negru' | 'crem';
 }
 
-const { title, description, tema = 'negru' } = Astro.props;
+const { title, description, tema = 'crem' } = Astro.props;
 ---
 
 <!doctype html>

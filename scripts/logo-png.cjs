@@ -47,10 +47,10 @@ body{display:flex;align-items:center;justify-content:center}
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(out, nume + '.png'), omitBackground: bg === 'transparent' });
   }
-  // iconița: doar semnul, auriu pe negru
+  // iconița: doar semnul, auriu pe crem (varianta aleasă de Florin)
   for (const [file, size] of [['public/favicon.png', 64], ['public/apple-touch-icon.png', 180]]) {
     await p.setViewportSize({ width: size, height: size });
-    await p.setContent(`<!doctype html><style>html,body{margin:0;width:${size}px;height:${size}px;background:#000;display:flex;align-items:center;justify-content:center}.semn{width:${size * 0.96}px;color:${AURIU};display:block}</style>${svgSemn}`);
+    await p.setContent(`<!doctype html><style>html,body{margin:0;width:${size}px;height:${size}px;background:#f4efe6;display:flex;align-items:center;justify-content:center}.semn{width:${size * 0.96}px;color:#b8913f;display:block}</style>${svgSemn}`);
     await p.screenshot({ path: path.join(root, file) });
   }
   fs.writeFileSync(path.join(out, 'condor-semn.svg'), svgSemn.replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" style="color:${AURIU}"`));

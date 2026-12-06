@@ -84,9 +84,10 @@
   --color-eroare: #b42318;
   --color-stea: #d99a1e;
 
-  --color-liber: #1d7a45;
-  --color-liber-bg: #e4f2e8;
-  --color-liber-chenar: #a6d2b4;
+  /* zilele libere tot în auriu: Florin a cerut doar crem, auriu și scris negru (6 dec 2026) */
+  --color-liber: #6f5219;
+  --color-liber-bg: #faf0d6;
+  --color-liber-chenar: #dcc085;
 
   --fond-rgb: 244 239 230;
   --cerneala-rgb: 21 18 14;
